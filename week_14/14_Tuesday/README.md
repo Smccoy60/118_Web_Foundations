@@ -162,3 +162,15 @@ The Thursday refinements improved the usability of the existing Gross Pay Calcul
 
 I tested the default, error, and success states and verified that the calculator continued to work at a 375-pixel screen width and with keyboard navigation.  The refinements improved feedback and visual hierarchy while preserving the original calculator functionality. 
 
+## Instructor Comments/Feedback
+
+### Quality Work
+
+- The responsive navigation now stacks at 700px and below, while the desktop layout remains horizontal, making the long navigation labels easier to use on smaller screens.
+- The gross-pay calculator has clear instructions, default/loading/error/success feedback, negative-value validation, an announced status area, and correctly formatted U.S. currency.
+- Testing covers the expected user journey across default, invalid, valid, responsive, keyboard, and search states, and the administrator pages use a consistent card-based visual hierarchy.
+
+### Suggested Improvements
+
+- Review the extra closing `</section>` before the payroll calendar on Employee Resources to keep the document structure as polished as the visual layout.
+

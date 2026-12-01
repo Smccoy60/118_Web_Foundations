@@ -90,3 +90,16 @@ The Thursday lab helped me understand how debounce can improve an input-driven f
 This builds on what I learned in Monday's assignment. On Monday, I reduced unnecessary timeout callbacks in the Payroll Countdown. On Thursday, I redunced unnecessary function calls caused by rapid user input. 
 
 Both optimizations kept the final results the same while reducing unnecessary work. 
+
+## Instructor Comments/Feedback
+
+### Quality Work
+
+- The Monday optimization is evidence-based: the Payroll Countdown preserves its final result while reducing one click from two timeout callbacks to one.
+- The debounced search demonstrates a clear before-and-after improvement, reducing the manual "calculator" test from 10 filter runs to one while preserving the correct visible result.
+- The performance note explains both what was changed and why the changes reduced browser work, and the additional matched, unmatched, and cleared-search tests confirm reliable behavior.
+
+### Suggested Improvements
+
+- Guard page-specific element references before attaching listeners. The shared `script.js` currently raises a `null` `addEventListener` error when the home page loads because the compensation controls exist only on Employee Resources.
+- In the explanation, use the exact `clearTimeout()` spelling and keep the performance note concise enough to make the measured before/after comparison easy to scan.

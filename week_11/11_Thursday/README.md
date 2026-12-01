@@ -88,3 +88,16 @@ Adding localStorage made the Random Dog Viewer more consistent because teh dog c
 6. The dog count will increase each time a dog image successfully loads.
 7. Continue clicking the button to generage additional random dog images.
 8. Refreshing the webpage will reset the dog count to 0 because the state is temporary.
+
+## Instructor Comments/Feedback
+
+### Quality Work
+
+- The application now has a clear state flow: a successful dog load updates `dogCount`, saves the new value, and renders the result consistently.
+- `localStorage` persistence is implemented and explained well, including restoring the value on page load and distinguishing saved state from the temporary dog image.
+- Testing covers initial state, multiple updates, refresh restoration, continued counting, and inspection of the saved browser value.
+
+### Suggested Improvements
+
+- Correct step 8 in "How to Run": with the new `localStorage` implementation, refreshing should restore the saved count rather than reset it to zero.
+- Validate restored storage before using it so a nonnumeric or unexpected saved value falls back to a safe starting count.
