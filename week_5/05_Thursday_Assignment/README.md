@@ -35,3 +35,16 @@ Also, my next question after doing this assignment is what happens if someone en
 
 ### Suggestion(s):
 - In your Thu submission you have a nice "aside" for the "Quick Payroll Facts" - I would recommend that you make it ***responsive***. Currently it "overlays" the main content when the screen is resized.
+
+### Quality Work
+
+- The gross-pay interaction is correctly connected through a separate JavaScript file and responds visibly to a button click with both validation feedback and a calculated result.
+- The final iteration adds a second interaction while retaining the payroll countdown, and the JavaScript is organized into named functions with readable DOM references.
+- The README clearly traces the data from HTML inputs through JavaScript logic to page output. The AI disclosure also identifies why the `||` operator was used and explains how it was incorporated.
+
+### Suggested Improvements
+
+- Treat zero and other invalid numeric values explicitly instead of checking only for blank fields.
+- Apply the existing responsive-layout feedback to the absolutely positioned sidebar so it does not overlap the main content at narrower widths.
+
+As you continue learning JavaScript, date functions will give you a useful way to expand this countdown so it can automatically calculate from the next payroll date.
