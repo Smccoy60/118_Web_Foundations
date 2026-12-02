@@ -12,3 +12,17 @@ I had an ah-ha moment today when watching the lecture, which was taking the head
 What still feels a bit challenging to me right now is knowing what the margins, padding, border, gap should be set at.  Is there a basic starting point for these things?  Like should the padding always start out at 16px and then adjust from there as necessary.  Things like that still kind of feel challenging.  
 
 Structure, styling and layout affect each other because they are all intertwined.  The HTML document has to have the elements that occur in the CSS template.  If they don't exist in the HTML document, they can't have style elements defined in the CSS sheeet.  Also, the layout of the document is done in the HTML and then those elements can be done in the CSS using the width, padding, margin, display, etc.  All has to be defined in the HTML document to be able to reference in the CSS style sheet. 
+
+## Instructor Comments/Feedback
+
+### Quality Work
+
+- The site is organized across four consistently linked pages, making the resource hub easy to navigate.
+- The final iteration uses Flexbox, wrapping, spacing, and color to create a more intentional layout, and the README clearly documents the screen-size testing and the improvement from Monday to Wednesday.
+- The reflection accurately connects HTML structure, CSS styling, and layout decisions, and it identifies a realistic next learning goal around spacing.
+
+### Suggested Improvements
+
+- In `styles.css`, remove the trailing comma from `.about, .card, .employee,` in the media query and change `max width` to `max-width`; these syntax errors prevent parts of the intended responsive styling from applying.
+- Review `Resources.html` and `EmployeeResources.html` for the missing `</main>` tag, and keep headings and nested lists inside valid list-item elements. This will make the document structure more consistent across all pages.
+- Retest the corrected media query at widths above and below `700px` so the explanation describes a verified breakpoint change rather than only the Flexbox wrapping behavior.

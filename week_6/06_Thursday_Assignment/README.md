@@ -36,3 +36,16 @@ I also clicked on the Payroll Countdown to view my console message and determine
 Reflection:
 
 I used console.log statements to follow the flow of my code and inspect the variables in my code. The first issues was a mismatch for the selector between the HTML and Javascript.  This caused the querySelector to return a null value, which made the click event not happen.  The second issue was a eror in the calculation.  The console output helped identify exactly where the problems occured and also verified that both fixes were successful.  This assignment improved my understanding of JavaScript debugging, seletors, event listeners, and validation testing. 
+
+## Instructor Comments/Feedback
+
+### Quality Work
+
+- The debugging report clearly identifies the selector mismatch, explains how the console and event flow isolated it, and verifies the repair.
+- The second issue is investigated with meaningful console values rather than guessing: the unexpected result of 120 reveals the addition operator, and the corrected multiplication produces the expected 3200.
+- The process demonstrates effective use of `console.log`, comparison of actual and expected results, and testing after each repair.
+
+### Suggested Improvements
+
+- The gross-pay calculator now works on both pages, but the Employee Resources page still raises a `null` error because it does not contain the payroll countdown button. Check that an element exists before attaching its event listener, or load the countdown code only on a page that has that control.
+- Complete the debugging check by confirming that every page which loads `script.js` has no console errors, not only that the visible calculator calculation succeeds.

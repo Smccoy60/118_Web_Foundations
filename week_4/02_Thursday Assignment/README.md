@@ -16,3 +16,16 @@ Then I finally have the console.log outputs, of hours worked, hourly rate and gr
 I've tested this with hours under 40 and hours over 40 and it calculates correctly.  
 
 Reflection: JS feels different from CSS/HTML because the functions seem to "live" in the javascript, whereas the css file is basically the "decorator" for the pages.  And the HTML is what spells out the details of the pages.  So, it seems the javascript is kinda the brains behind the pages in respect to making the page intereactive with the end user. 
+
+## Instructor Comments/Feedback
+
+### Quality Work
+
+- The overtime calculation correctly distinguishes between regular and overtime hours and calculates 45 hours at an hourly rate of 25 as gross pay of 1187.50.
+- The explanation clearly follows the variables, condition, function call, and console output, and the reflection accurately contrasts JavaScript behavior with HTML structure and CSS presentation.
+- Testing both sides of the 40-hour condition demonstrates useful verification: the 45-hour case calculated overtime, while a 35-hour check used the regular-pay branch.
+
+### Suggested Improvements
+
+- The refinement requirements call for one additional function. Add a second focused function, such as a function that calculates overtime hours or formats the pay result, and call it from the main calculation flow.
+- Use formatting consistently inside the function, including indentation and spaces around operators, to make the step-by-step logic easier to scan.
