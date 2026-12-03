@@ -24,3 +24,20 @@ This organization makes the code easier to read, maintain, and troubleshoot beca
 
 - In the required 2-3 sentence reflection, state specifically how dividing the code into smaller parts "changed your understanding" of the program.
 - To complete the current-page navigation feature, set the page identifier on each `<body>` so `site-nav.js` can apply the active-link styling and `aria-current` attribute.
+
+### Resubmission Updates
+
+After reviewing the feedback, I made the following corrections and improvements:
+
+- Added a data-page identifier to each HTML page so site-nav.js can determine which page is currently being viewed.
+- Verifeid that the correct navigation link is now identified as the active page and receives the aria-current="page" attribute.
+- Tested the shared navigation on index.html, about.html, resources.html, and employeeresources.html and verified that the correct link is active on each page.
+- Verified that all four pages load without JavaScript console errors.
+- Added teh requried reflection explaining how separating the JavaScript into smaller files changed my understanding of how the different parts of the program work together.
+
+
+## Reflection
+
+Dividing the JavaScript into smaller files changed my understanding of how the different parts of the program work together. Instead of looking at JavaScript as one large piece of code, I can now see how payrollLogic.js handles the calculations, display.js handles what the user sees, and app.js connects the user's actions to those different functions. Breaking the code apart also made it easier for me to understand where I would need to look if I wanted to make a change or troubleshoot a problem. 
+
+
