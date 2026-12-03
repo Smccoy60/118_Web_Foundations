@@ -428,6 +428,20 @@ After completing these changes, I ran a final presentation style test of the maj
 My stretch goal, the searchable Administrator Dashboard, is implemented and working. Planned features that are outside the final project scope are clearly identified as Coming Soon rather than appearing as broken links.
 
 At the end of Thursday's work, the Payroll Hub is stable and presentation ready. I am freezing the functional code unless a required issue is identified during the final submission review.
+
+## Instructor Comments/Feedback
+
+### Quality Work
+
+- The completed build follows the accepted Payroll Hub scope and preserves a working employee path and administrator path without adding unnecessary complexity.
+- Testing and repair evidence is strong: onboarding and offboarding state persist and clear correctly, calculators validate and calculate correctly, dashboard search restores all cards, local links exist, and the reviewed pages produced no JavaScript console errors.
+- The implementation shows consistent integration of HTML, CSS, JavaScript, JSON data, forms, feedback, `localStorage`, responsive navigation, and clear Coming Soon boundaries.
+- The repository history preserves meaningful Week 16 checkpoints, including Tuesday, Wednesday, and Thursday capstone progress commits.
+
+### Suggested Improvements
+
+- Retest and refine the Employee Resources FAQ container at approximately 375px. The checklist and administrator pages remain within the viewport, but the FAQ details continue to create horizontal overflow on Employee Resources.
+- The Administrator Dashboard Clear Search button currently clears and restores the cards correctly, but it leaves focus on the button. Add the documented focus return to the search field for the planned keyboard workflow.
  
 
 
