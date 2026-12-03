@@ -6,19 +6,19 @@ This reflection shows how my website developed from a basic personal website in 
 
 ### Week 1
 
-![Week 1 version of the website](images/week-01.png)
+![Week 1 version of the website](Images/week-01.png)
 
 The Week 1 website was as basic personal website created with HTML. It included simple headings, paragraphs, links, and navigation between pages. 
 
 ### Week 2
 
-![Week 2 version of the website](images/week-02.png)
+![Week 2 version of the website](Images/week-02.png)
 
 By Week 2, the website had started to become a payroll resource site. I added CSS styling, colors, content sections, and more paryoll-related inforamtion.
 
 ### Week 15
 
-![Week 15 version of the Payroll Hub](images/week-15.png)
+![Week 15 version of the Payroll Hub](Images/week-15.png)
 
 By Week 15, the website had developed into a complete Payroll Hub. It included multiple resource pages, calculators, forms, search features, payroll tools, and onboarding and offboarding checklists.
 
