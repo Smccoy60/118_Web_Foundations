@@ -189,3 +189,15 @@ I also retested the successful submission process after making the changes to ma
 ### Suggested Improvements
 
 - Consider adding a short 2-3 sentence reflection to the final README that directly answers how collecting user input changes what the application can do.
+
+### Reflection
+
+Collecting user input changes the application from something that only displays information into something the user can interact with. The Payroll Question form can now respond differently based on what the user enteres by validating the information, showing specific feedback, and using the submitted name and question type in the success message. This helped me understand how forms allow a webpage to respond to the user instead of displaying the same content for everyone. 
+
+### Resubmission Updates
+
+After reviewing the feedback, I made the following improvement:
+
+- Added a reflection explaining how collecting user input changes what the applciation can do.
+- Explained how the Payroll Question form allows the applciaton to respond differetnly based on the information entered by the user.
+- Connected the reflection to the form's validation, field-specific feedback, and successful submission message.
