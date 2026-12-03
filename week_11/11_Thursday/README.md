@@ -87,7 +87,7 @@ Adding localStorage made the Random Dog Viewer more consistent because teh dog c
 5. A random dog image will be retrieved from the Dog API and displayed on the webpage.
 6. The dog count will increase each time a dog image successfully loads.
 7. Continue clicking the button to generage additional random dog images.
-8. Refreshing the webpage will reset the dog count to 0 because the state is temporary.
+8. Refreshing the webpage will restore the saved dog count from localStorage so the count continues from the previous value.
 
 ## Instructor Comments/Feedback
 
@@ -101,3 +101,14 @@ Adding localStorage made the Random Dog Viewer more consistent because teh dog c
 
 - Correct step 8 in "How to Run": with the new `localStorage` implementation, refreshing should restore the saved count rather than reset it to zero.
 - Validate restored storage before using it so a nonnumeric or unexpected saved value falls back to a safe starting count.
+
+### Resubmission Updates
+
+After reviewing the feedback, I made the following corrections and improvements:
+
+- Updated restoreDogCount() to validate the value retrieved from localStorage before using it.
+- Added a check to make sure the stored value can be converted to a valid number and is not negative.
+- Added a safe fallback so the dog count starts at 0 if teh saved localStorage value is missing, invalid, or unexpected.
+- Tested the validation by manually changing the saved dogCount value to a nonnumeric value and verified that the applciation safely displayed Dogs Generated: 0.
+- Retested normal persistence by generating multiple dog images, refreshing teh page, and confirming that the valid saved count was restored.
+- Corrected the How to Run section so it now accurately explains that refreshing teh webpage restores the saved dog count from localStorage rather than resetting the count to 0.

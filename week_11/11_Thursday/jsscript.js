@@ -23,8 +23,11 @@ function saveDogCount() {
 
 function restoreDogCount() {
     const savedCount = localStorage.getItem(DOG_COUNT_KEY);
-    if (savedCount !== null) {
-        dogCount = Number(savedCount);
+    const savedNumber = Number(savedCount);
+    if (savedCount !== null && !Number.isNaN(savedNumber) && savedNumber >= 0) {
+        dogCount = savedNumber;
+    } else {
+        dogCount = 0;
     }
     renderDogCount();
 }
