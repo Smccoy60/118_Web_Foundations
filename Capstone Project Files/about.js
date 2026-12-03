@@ -12,6 +12,9 @@ const payrollQuestion = document.querySelector("#payrollQuestion");
 // Find the message area
 const questionMessage = document.querySelector("#questionMessage");
 
+// Find the clear form button
+const clearQuestionForm = document.querySelector("#clearQuestionForm");
+
 // Listen for the form to be submitted 
 
 payrollQuestionForm.addEventListener("submit", function (event) {
@@ -48,15 +51,18 @@ payrollQuestionForm.addEventListener("submit", function (event) {
         return;
     }
 
-    // Show the values in the console for testing
-    console.log("Name:", nameValue);
-    console.log("Question Type:", typeValue);
-    console.log("Payroll Question:", questionValue);
-
     // Show a success message
     questionMessage.textContent = `Thank you, ${nameValue}. Your ${typeValue} question was submitted successfully.`;
     questionMessage.className = "form-message success-message";
 
     // Clear the form after a successful submission
     payrollQuestionForm.reset();
+});
+
+// Listen for the clear form button to be clicked
+clearQuestionForm.addEventListener("click", function () {
+    payrollQuestionForm.reset();
+    questionMessage.textContent = "";
+    questionMessage.className = "form-message";
+    questionName.focus();
 });

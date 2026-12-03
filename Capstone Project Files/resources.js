@@ -1,14 +1,14 @@
 // Find the resource search box
 const resourceSearch = document.querySelector("#resourceSearch");
 
+// Find the Clear Search button
+const clearResourceSearch = document.querySelector("#clearResourceSearch");
+
 // Find all three searchable resource sections
 const resourceItems = document.querySelectorAll(".resource-item");
 
 // Find the paragraph used for visible result count
-const filterStatus = document.querySelector("#filterStatus");
-
-// Count how many times the filter function runs
-let filterRunCount = 0;
+const filterStatus = document.querySelector("#filterStatus")
 
 // Show the starting number of resource sections
 filterStatus.textContent = `${resourceItems.length} resource section(s) shown`;
@@ -22,8 +22,6 @@ function showAllResources() {
 
 // Filter the Payroll Administration Resources
 function filterResources() {
-    filterRunCount++;
-    console.log(`Filter runs: ${filterRunCount}`);
 
     // Get the original value entered by the user
     const originalSearchText = resourceSearch.value;
@@ -35,7 +33,6 @@ function filterResources() {
     if (searchText === "") {
         showAllResources();
         filterStatus.textContent = "Please enter a search term. All resource sections are shown.";
-        console.log("Empty or whitespace-only search prevented");
         return;
     }
 
@@ -59,7 +56,6 @@ function filterResources() {
     if (visibleCount === 0) {
         filterStatus.textContent = 
             `No resources found for "${searchText}". Please try another search.`;
-        console.log("No matching resource sections found.");
         return;
     }
 
@@ -80,5 +76,11 @@ resourceSearch.addEventListener("input", function () {
     filterTimer = setTimeout(function () {
         filterResources();
     }, 300);
+});
+// Clear the resource search when the Clear Search button is clicked
+clearResourceSearch.addEventListener("click", function () {
+    resourceSearch.value = "";
+    showAllResources();
+    filterStatus.textContent = `${resourceItems.length} resource section(s) shown`;
 });
 

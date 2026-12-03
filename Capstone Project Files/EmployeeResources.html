@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EmployeeResources</title>
+    <title>Employee Resources | Payroll Hub</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -11,7 +11,6 @@
         <ul>
             <li><a href="index.html">Home</a></li>
             <li><a href="About.html">Payroll Help</a></li>
-            <li><a href="Resources.html">Payroll Administration Resources</a></li>
             <li><a href="EmployeeResources.html">Employee Resources</a></li>
             <li><a href="payroll-admin.html">Administrator Dashboard</a></li>
         </ul>
@@ -22,7 +21,7 @@
     </header>
     <div class="employee-resources-container">
         <!-- PAYROLL TOOLS -->
-        <section class="employee-section">
+        <section class="employee-section" id="payrollCalculators">
             <div class="section-heading">
                 <h2>Payroll Tools</h2>
                 <p>Use these tools to review payroll information and estimate compensation.</p>
@@ -48,7 +47,7 @@
                 </div> <!-- .payInputs -->
                 </section> <!-- .gross-pay-calculator -->
                 <!-- PAYROLL CALENDAR -->
-                <section class="payroll-calendar">
+                <section class="payroll-calendar" id="payrollCalendar">
                     <h2>Payroll Calendar & Pay Period Tracker</h2>
                     <p class="calendar-description">
                         View upcoming pay periods and pay dates.
@@ -109,6 +108,11 @@
                 </section> <!-- .total-compensation -->
         </div>
         <div id="compensationResult"></div> <!-- #compensationResult -->
+        <div class="employee-card">
+            <h3>ADP Paycheck Calculator</h3>
+            <p>Use the ADP Paycheck Calculator as an additional resource for estimating paycheck amounts.</p>
+            <a href="https://www.adp.com/resources/tools/calculators/salary-paycheck-calculator.aspx" class="employee-button" target="_blank" rel="noopener noreferrer">Go to ADP Paycheck Calculator</a>
+        </div> <!-- .employee-card -->
     </section>
     <!-- EMPLOYEE INFORMATION -->
     <section class="employee-section">
@@ -129,8 +133,8 @@
                 </ul>
                 <h3>Other Payroll Forms</h3>
                 <ul>
-                    <li><a href="DirectDepositForm.pdf" target="_blank" rel="noopener noreferrer">Direct Deposit Form</a></li>
-                    <li><a href="PayrollChangeForm.pdf" target="_blank" rel="noopener noreferrer">Payroll Change Form</a></li>
+                    <li><span class="form-coming-soon">Direct Deposit Form (Coming Soon)</span></li>
+                    <li><span class="form-coming-soon">Payroll Change Form (Coming Soon)</span></li>
                 </ul>
             </section> <!-- .forms -->
             <!-- BENEFITS -->
@@ -180,7 +184,7 @@
     </section> <!-- .employee-section -->
 </div>
     <footer>
-        <p>2026 Sarah Imhoff</p>
+        <p>2026 Sarah Imhoff | Payroll Hub</p>
     </footer>
 <script src="script.js"></script>
 </body>

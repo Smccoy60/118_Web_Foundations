@@ -47,16 +47,12 @@ function displayResult(element,message) {
 
 // Main Gross Pay Function
 function calculateGrossPay() {
-    console.log("Starting Gross Pay Calculation");
     if(!inputsAreValid()) {
-        console.log("Missing input values");
         displayResult(grosspayResult, "Please enter both hours worked and hourly rate.");
         return;
     }
     const hours = getHoursWorked();
     const rate = getHourlyRate();
-    console.log("Hours Entered: ", hours);
-    console.log("Hourly Rate Entered: ", rate);
 
     if (hours < 0 || rate < 0) {
         displayResult(grosspayResult, "Hours worked and hourly rate cannot be negative.");
@@ -68,7 +64,6 @@ function calculateGrossPay() {
     grosspayBtn.disabled = true;
     setTimeout(function () {
         updateGrossPay(hours, rate);
-        console.log("Calculated Gross Pay: ", GrossPay);
         grosspayBtn.disabled = false;
     }, 2000);
 }
@@ -107,8 +102,6 @@ function loadBenefitData() {
         .then(response => response.json())
         .then(data => {
             benefitData = data;
-            console.log("Benefit data loaded:");
-            console.log(benefitData);
         })
         .catch(error => {
             console.error("Unable to load benefit data:", error);
@@ -123,8 +116,6 @@ function updateCompensationState() {
     compensationState.healthPlan = healthPlan.value;
     compensationState.dentalPlan = dentalPlan.value;
     compensationState.hsaPlan = hsaPlan.value;
-    console.log("Compensation State.");
-    console.log(compensationState);
 }
 
 // Look up employer benefit amounts
@@ -184,17 +175,32 @@ function renderCompensation() {
 
 // Main Total Compensation Function
 function generateCompensationReport() {
+
+    // Check for a missing annual wage
+    if (annualWage.value === "") {
+        compensationResult.textContent = "Please enter your annual gross wage.";
+        annualWage.focus();
+        return;
+    }
+
+    // Check for a negative annual wage
+    if (Number(annualWage.value) < 0) {
+        compensationResult.textContent = "Annual gross wage cannot be negative.";
+        annualWage.focus();
+        return;
+    }
+    
     updateCompensationState();
     getBenefitAmounts();
     calculateRetirement();
     calculateTotalCompensation();
     renderCompensation();
-    console.log("Final Compensation State:");
-    console.log(compensationState);
 }
 
-// Button event listener
-compensationBtn.addEventListener("click", generateCompensationReport);
+// Add the event listener only when the Total Compenstion button exists
+if (compensationBtn) {
+    compensationBtn.addEventListener("click", generateCompensationReport);
+}
 
 
 // Payroll Calendar and Pay Period Tracker
@@ -284,5 +290,7 @@ function createPayrollDate(dataString) {
     return new Date(year, month, day);
 }
 
-// Load the payroll calendar when the page opens
-loadPayrollCalendar();
+// Load the payroll calendar only when the calendar exists on the page
+if (payrollCalendarMessage) {
+    loadPayrollCalendar();
+}

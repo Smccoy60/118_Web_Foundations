@@ -139,6 +139,47 @@ function loadSavedOffboardingChecklist() {
     }
 
 // Recalculate progress
-    loadSavedOffboardingProgress();
+    updateOffboardingProgress();
 }
+
+// Start a new employee offboarding checklist
+clearOffboarding.addEventListener("click", function () {
+
+    // Remove the saved checklist from localStorage
+    localStorage.removeItem("offboardingChecklist");
+
+    // Clear employee information
+    employeeName.value = "";
+    employeeNumber.value = "";
+    jobTitle.value = "";
+    department.value = "";
+    lastDayWorked.value = "";
+    benefitsLastDay.value = "";
+    terminationDate.value = "";
+    terminationReason.value = "";
+    annualSalary.value = "";
+
+    // Clear all checkboxes
+    offboardingTasks.forEach(function (checkbox) {
+        checkbox.checked = false;
+        const taskRow = checkbox.closest(".onboarding-task");
+        if (taskRow) {
+            taskRow.classList.remove("completed");
+        }
+    });
+
+    // Clear additional dates, selections, and numbers
+    offboardingFields.forEach(function (field) {
+        field.value = "";
+    });
+
+    // Reset the progress bar
+    updateOffboardingProgress();
+
+    // Show confirmation
+    offboardingMessage.textContent = "Offboarding checklist cleared. Ready for a new employee.";
+});
+
+// Load saved checklist when the page opens
+loadSavedOffboardingChecklist();
 

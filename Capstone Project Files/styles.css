@@ -246,45 +246,13 @@ input, button {
     background-color: #F9D4C7
 }
 
-#compensationResult {
-    max-width: 800px;
-    margin: 25px auto;
-    padding: 0 20px;
-}
-
-.compensation-report {
-    background-color: white;
-    border: 2px solid #FFB39C;
-    border-radius: 15px;
-    padding: 25px 30px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
-.compensation-report h2 {
-    text-align: center;
-    margin-top: 0;
-    margin-bottom: 20px;
-    padding-bottom: 12px;
-    border-bottom: 2px solid #FFB39C;
-}
-
 .report-row {
+    color: var(--dark-text);
     display: flex;
     justify-content: space-between;
     gap: 20px;
     padding: 10px 5px;
     border-bottom: 1px solid #ddd;
-}
-
-.report-total {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    margin-top: 15px;
-    background-color: #FFB39C;
-    border-radius: 8px;
-    font-size: 20px;
-    font-weight: bold;
 }
 
 .inputGroup {
@@ -486,18 +454,19 @@ input, button {
 
 /* Administrator Page Hero */
 .admin-hero {
-    background: linear-gradient(135deg, #8b3a16, #c65d26);
-    color: white;
-    padding: 40px 30px;
-    border-radius: 12px;
-    margin-bottom: 35px;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 20px 0 25px;
+    margin-bottom: 25px;
     text-align: center;
 }
 
-.admin-hero h2 {
+.admin-hero h1 {
     margin-top: 0;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     font-size: 2rem;
+    color: var(--dark-rust);
 }
 
 .admin-hero p {
@@ -505,6 +474,7 @@ input, button {
     margin: 0 auto;
     line-height: 1.6;
     font-size: 1.05rem;
+    color: var(--medium-text);
 }
 
 /* Main Administrator Sections */
@@ -513,9 +483,9 @@ input, button {
 }
 
 .admin-section > h2 {
-    color: #8b3a16;
+    color: var(--dark-rust);
     margin-bottom: 8px;
-    border-bottom: 3px solid #d97732;
+    border-bottom: 3px solid var(--light-orange);
     padding-bottom: 8px;
 }
 
@@ -533,9 +503,9 @@ input, button {
 
 /* Individual Cards */
 .admin-card {
-    background-color: #fff3e8;
-    border: 1px solid #edc6a6;
-    border-top: 5px solid #c65d26;
+    background-color: var(--cream);
+    border: 1px solid var(--cream-border);
+    border-top: 5px solid var(--accent-orange);
     border-radius: 10px;
     padding: 22px;
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
@@ -551,7 +521,7 @@ input, button {
 }
 
 .admin-card h3 {
-    color: #8b3a16;
+    color: var(--dark-rust);
     margin-top: 0;
     margin-bottom: 10px;
 }
@@ -566,7 +536,7 @@ input, button {
 /* Administrator Buttons */
 .admin-button {
     display: inline-block;
-    background-color: #b94f1f;
+    background-color: var(--primary-orange);
     color: white;
     text-decoration: none;
     padding: 10px 16px;
@@ -577,7 +547,7 @@ input, button {
 }
 
 .admin-button:hover {
-    background-color: #8b3a16;
+    background-color: var(--dark-rust);
 }
 
 /* Tablet */
@@ -597,7 +567,7 @@ input, button {
         padding: 30px 20px;
     }
 
-    .admin-hero h2 {
+    .admin-hero h1 {
         font-size: 1.6rem;
     }
 }
@@ -796,18 +766,36 @@ input:focus, select:focus, button:focus, a:focus {
 
 /* Total Compensation Report */
 .compensation-report {
-    background-color: var(--accent-orange);
+    background-color: var(--white);
+    border: 1px solid var(--cream-border);
+    border-top: 5px solid var(--accent-orange);
+    border-radius: 10px;
+    padding: 25px 30px;
+    color: var(--dark-text);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
 }
 
 .compensation-report h2 {
     color: var(--dark-rust);
-    border-bottom-color: var(--accent-orange);
-}
+    border-bottom-color: var(--cream-border);
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+ }
 
 .report-total {
     background-color: var(--cream);
+    color: var(--dark-rust);
     border-left: 5px solid var(--accent-orange);
     padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 15px;
+    border-radius: 8px;
+    font-size: 20px;
+    font-weight: bold;
 }
 
 /* Payroll Help Links */
@@ -1089,8 +1077,22 @@ footer {
 
 /* COMPENSATION RESULT */
 #compensationResult {
-    max-width: 850px;
-    margin: 25px auto 0;
+    margin-top: 20px;
+    padding: 20px;
+    background-color: var(--cream);
+    color: var(--dark-rust);
+    border: 1px solid var(--cream-border);
+    border-top: 5px solid var(--accent-orange);
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+#compensationResult h3 {
+    color: var(--dark-rust);
+}
+
+#compensationResult p {
+    color: var(--dark-rust);
 }
 
 /* EMPLOYEE INFORMATION */

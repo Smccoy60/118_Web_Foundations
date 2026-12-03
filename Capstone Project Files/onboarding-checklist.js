@@ -137,14 +137,8 @@ function loadSavedChecklist() {
 // Start new employee
 clearOnboarding.addEventListener("click", function () {
 
-    // Clear all checklist tasks
-    onboardingTasks.forEach(function (checkbox) {
-        checkbox.checked = false;
-        const taskRow = checkbox.closest(".onboarding-task");
-        if (taskRow) {
-            taskRow.classList.remove("completed");
-        }
-    });
+    // Remove the saved checklist from localStorage
+    localStorage.removeItem("onboardingChecklist");
 
     // Clear employee information
     employeeName.value = "";
@@ -157,17 +151,23 @@ clearOnboarding.addEventListener("click", function () {
     payRate.value = "";
     annualHours.value = "";
 
-    // Clear benefit selections and dates
+    // Clear all checkboxes
+    onboardingTasks.forEach(function (checkbox) {
+        checkbox.checked = false;
+        const taskRow = checkbox.closest(".onboarding-task");
+        if (taskRow) {
+            taskRow.classList.remove("completed");
+        }
+    });
+
+        // Clear benefit selections and dates
     benefitFields.forEach(function (field) {
         field.value = "";
     });
 
-    // Remove saved onboarding information
-    localStorage.removeItem("onboardingChecklist");
-
-    // Reset progress
+    // Reset the progress bar
     updateOnboardingProgress();
-
+    
     // Show confirmation
     onboardingMessage.textContent = "Checklist cleared and ready for a new employee";
 });
