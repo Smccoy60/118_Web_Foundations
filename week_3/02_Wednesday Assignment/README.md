@@ -26,3 +26,15 @@ Structure, styling and layout affect each other because they are all intertwined
 - In `styles.css`, remove the trailing comma from `.about, .card, .employee,` in the media query and change `max width` to `max-width`; these syntax errors prevent parts of the intended responsive styling from applying.
 - Review `Resources.html` and `EmployeeResources.html` for the missing `</main>` tag, and keep headings and nested lists inside valid list-item elements. This will make the document structure more consistent across all pages.
 - Retest the corrected media query at widths above and below `700px` so the explanation describes a verified breakpoint change rather than only the Flexbox wrapping behavior.
+
+### Resubmission Updates
+
+After reviewing the feedback, I made the following corrections: 
+
+- Corrected the CSS syntax by changing `max width` to `max-width`.
+- Removed the extra comma from the media query selector so the responsive styling applies correctly.
+- Added the missing closing `<\main>` tags to Resources.html and EmployeeResources.html
+- Corrected the HTML structure of headings and nested lists so they are contained within valid elements.
+- Retested the site above and below the 700px breakpoint using 800 px and 600px screen widths.
+- Verified that the content remains readable and stays within the sections as the screen size changes.
+
