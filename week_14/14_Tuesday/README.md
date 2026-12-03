@@ -174,3 +174,11 @@ I tested the default, error, and success states and verified that the calculator
 
 - Review the extra closing `</section>` before the payroll calendar on Employee Resources to keep the document structure as polished as the visual layout.
 
+### Resubmission Updates
+
+After reviewing the feedback, I made the following corrections and completed additional testing:
+
+- Removed the extra closing </section> tag before the Payroll Calendar section in EmployeeResources.html
+- Cleaned up the Payroll Calendar section opening tag for consistent HTML formatting.
+- Retested EmployeeResources.html using Live Server and verified that the Gross Pay Calculator, Payroll Calendar, and Total Compensation sections display correctly.
+- Verified that the page loads without unexpected console errors after the HTML correction.
