@@ -49,3 +49,14 @@ I used console.log statements to follow the flow of my code and inspect the vari
 
 - The gross-pay calculator now works on both pages, but the Employee Resources page still raises a `null` error because it does not contain the payroll countdown button. Check that an element exists before attaching its event listener, or load the countdown code only on a page that has that control.
 - Complete the debugging check by confirming that every page which loads `script.js` has no console errors, not only that the visible calculator calculation succeeds.
+
+
+### Resubmission Updates
+
+After reviewing the feedback, I made the following corrections and completed additional testing:
+
+- Updated the JavaScript to check that the Payroll Countdown button and result elements exist before attaching the event listener.
+- This prevents a null error on pages such as EmployeeResources.html that use script.js but do not contain the Payroll Countdown controls.
+- Retested index.html and verified that both the Gross Pay Calculator and Payroll Countdown work correctly without console errors.
+- Retested EmployeeResources.html and verified that the Gross Pay Calculator still works correctly and taht the previous null error no longer appears in the console.
+- Tested the Gross Pay Calculator using 80 hours at $40 per hour and verified the correct gross pay result of $3,200.00.

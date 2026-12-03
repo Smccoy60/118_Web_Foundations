@@ -39,9 +39,11 @@ function DaysUntilPayroll() {
     return DaysUntilPayroll;
 }
 
-payrollBtn.addEventListener("click", function() {
-    payrollCountdown.textContent = "Days until next payroll: " + DaysUntilPayroll();
-})
+if (payrollBtn && payrollCountdown) {
+    payrollBtn.addEventListener("click", function() {
+        payrollCountdown.textContent = "Days until next payroll: " + DaysUntilPayroll();
+    });
+}
 
 
 

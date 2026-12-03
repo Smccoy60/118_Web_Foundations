@@ -12,6 +12,11 @@ function calculateGrossPay() {
         return;
     }
 
+    if (hours <= 0 || rate <= 0) {
+        grosspayResult.textContent = "Please enter values greater than zero.";
+        return;
+    }
+
     const grossPay = hours * rate;
     grosspayResult.textContent = "Gross Pay: $" + grossPay.toFixed(2);
 }
