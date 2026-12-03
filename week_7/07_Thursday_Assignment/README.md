@@ -24,3 +24,18 @@ Here are the changes I made to the JavaScript to try to make it clearer.
 - Check that page-specific elements exist before attaching event listeners. The Employee Resources page does not contain the payroll countdown controls, so loading the shared script there still produces a `null` `addEventListener` error even though the gross-pay calculator works.
 - Include the short final reflection directly in the final submission README so it explicitly explains how restructuring changed your understanding of the program.
 
+### Reflection
+
+Restructuring the JavaScript helped me understand how breaking the code into smaller functions makes it easier to follow what each part of the program is doing.  Before restructuring the code, I understood what the calculator did as a while, but separating the validation, inputs, calculations, and display into their own functions helped me see how the data moves through the program.  I also learned that meaningful function names make it easier to look back at the code and understand its purpose without having to read through every line. The program still produces the same results, but the restructured version is easier for me to read, troubleshoot, and make changes to.
+
+### Resubmission Updates
+
+After reviewing the feedback, I made the following corrections and improvements: 
+
+- Updated the JavaScript to check that the Payroll Countdown button and result elements exist before attaching the event listener.
+- This prevents a null error on EmployeeResources.html, which loads the shared script but does not contain the Payroll Countdown controls.
+- Retested index.html and verified that the Gross Pay Calculator and Payroll Countdown both work without console errors.
+- Tested the Gross pay Calculator using 40 hours at $25 per hour and verified the correct result of $1.000.00 on both pages.
+- Added teh final reflection to explain how restructuring the JavaSCript into smaller, single-purpose functions improved my understanding of the program.
+
+
