@@ -62,7 +62,7 @@ The search correctly displayed the Pay Check Calculator section, but the filteri
 ## Change Made
 I added a  timed debounce to the resource search. 
 
-The debounce uses `clearTimoeout()` to cancel the previous timer when another input event occurs and `setTimeout()` to wait until the timer ends before running the filter.
+The debounce uses `clearTimeout()` to cancel the previous timer when another input event occurs and `setTimeout()` to wait until the timer ends before running the filter.
 
 This allows the program to wait until the user pauses typing instead of running the filtering function after evey character.
 
@@ -103,3 +103,14 @@ Both optimizations kept the final results the same while reducing unnecessary wo
 
 - Guard page-specific element references before attaching listeners. The shared `script.js` currently raises a `null` `addEventListener` error when the home page loads because the compensation controls exist only on Employee Resources.
 - In the explanation, use the exact `clearTimeout()` spelling and keep the performance note concise enough to make the measured before/after comparison easy to scan.
+
+### Resubmission Updates
+
+After reviewing the feedback, I made the following correction and improvements:
+
+- Updated script.js to check that the Total Compensation button exists before attaching its event listener. 
+- This prevents a null addEventListener error on index.html, where the shared script is loaded but the Total Compensation controls do not exist.
+- Retested index.html and verified that the Gross Pay Calculator and Payroll Countdown continue to work without console errors.
+- Retested EmployeeResources.html and verified that the Total Compensation feature continues to work without console errors.
+- Corrected the README terminology from clearTimoeout() to the correct JavaScript method name clearTimeout().
+- Kept the measured performance comparisons showing that the Payroll Countdown was reduced from 2 timeout callbacks to 1 and the debounced resource search was reduced from 10 filter runs to 1. 

@@ -237,4 +237,6 @@ function generateCompensationReport() {
 }
 
 // Button event listener
-compensationBtn.addEventListener("click", generateCompensationReport);
+if (compensationBtn) {
+    compensationBtn.addEventListener("click", generateCompensationReport);
+}
