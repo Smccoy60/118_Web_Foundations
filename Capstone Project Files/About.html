@@ -84,11 +84,39 @@
                     <li>Questions about a payroll correction</li>
                 </ul>
             </section>
+            <section class="payroll-question-form">
+                <h2>Submit a Payroll Question</h2>
+                <p>Complete all three fields below to submit a payroll-related question. Do not enter confidential or sensitive information.</p>
+                <form id="payrollQuestionForm">
+                    <div class="inputGroup">
+                        <label for="questionName">Name:</label>
+                        <input type="text" id="questionName" name="questionName" placeholder="Enter your name">
+                    </div>
+                    <div class="inputGroup">
+                        <label for="questionType">Question Type:</label>
+                        <select id="questionType" name="questionType">
+                            <option value="">Select a question type</option>
+                            <option value="Paycheck">Paycheck</option>
+                            <option value="Direct Deposit">Direct Deposit</option>
+                            <option value="Tax Withholding">Tax Withholding</option>
+                            <option value="Payroll Deduction">Payroll Deduction</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="inputGroup">
+                        <label for="payrollQuestion">Payroll Question:</label>
+                        <textarea id="payrollQuestion" name="payrollQuestion" placeholder="Enter your payroll question"></textarea>
+                    </div>
+                    <button type="submit">Submit Payroll Question</button>
+                    <p id="questionMessage" aria-live="polite"></p>
+                </form>
+            </section>
         </main>
     </div>
 
     <footer>
         <p>2026 Sarah Imhoff</p>
     </footer>
+    <script src="about.js"></script>
 </body>
 </html>

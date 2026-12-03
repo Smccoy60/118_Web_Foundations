@@ -1,164 +1,172 @@
 # README.md
 
-# Web Development - Week 14
+# Web Development - Week 15
 
-## Weeky 14 - UX and Styling Refinement - Make it Better to Use
+## Weeky 15 - Forms & Input Systems
 
 ### Monday Assignment
 
-For the Week 14 Monday assignment, I reviewed my Payroll Hub to identify areas where the user experience could be improved. The intended users of the Payroll Hub are employees and payroll or HR staff who need access to payroll information, resources, calculators, and payroll processing tools.
+For the Week 15 Monday assignment, I added a Payroll Question form to the Payroll Help page of my Payroll Hub.  The purpose of the form is to allow a user to enter information about a payroll-related question and receive feedback after submitting the form.
 
-The primary task I reviewed was how users navigate the Payroll Hub and search for ressources on teh Payroll Administration Resources page.
+The form includes three input fields:
+* Name
+* Question Type
+* Payroll Question
 
-### UX Issue 1: Navigation on Narrow Screens
+The Question Type field allows the user to select from Paycheck, Direct Deposit, Tax Withholding, Payroll Deduction or Other.
 
-I tested the Employee Resources page at a screen width of 375 pixels. The page content adjusted to the smaller screen, but the navigation remained in a horizontal row. The longer navigation links wrapped onto multiple lines, which made the navigation look crowded and inconsistent. 
+## Form Submission
 
-To improve the navigation, I added responsive CSS inside the existing media query. The navigation links now stack vertically when the screen is 700 pixels wide or smaller. I also reduced the space between the links and added padding to make each link easier to read and select.
+I used JavaScript to add a submit event listener to teh form.  I used event.preventDefault() to prevent the page from refreshing when the form is submitted.
 
-```css
-.nav-list ul {
-    flex-direction: column;
-    gap: 5px;
+payrollQuestionForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+});
+
+This allows JavaScript to process the submitted information and update the page without reloading it. 
+
+## Reading User Input
+
+When the form is submitted, JavaScript reads the values entered in the three fields.
+
+const nameValue = questionName.value.trim();
+const typeValue = questionType.value;
+const questionValue = payrollQuestion.value.trim();
+
+I used .trim() on the text fields to remove extra spaces from the beginnign and end of the user's input.
+
+## Input Validation
+
+I added validation to make sure all three fields are completed before the form is successfully submitted.
+
+if (nameValue === "" || typeValue === "" || questionValue === "") {
+    questionMessage.textContent = "Please complete all fields befoer submitting your question.";
+    return;
 }
 
-.nav-list a {
-    display: block;
-    padding: 8px;
-}
-```
+If any field is empty, the user receives a message asking them to complete all fields. The return statement stops the rest of the submission code from running.
 
-### UX Issue 2: Resource Seach Feedback
+## Sucessful Submission
 
-The resource search correctly filtered the available ssections, but the successful search message did not display the user's search term correctly. The message displayed $(searchText) instead of the text entered by the user.
+When all three fields contain information, the page displays a success message that includes the user's name and selected question type. 
 
-I corrected the JavaScript template literal by changing the parentheses to curly braces. 
+questionMessage.textContent - `Thank you, ${nameValue}. Your ${typeValue} question was successfully submitted.`;
 
-```javascript
-filterStatus.textContent =
-    `${visibileCount} resource section(s) found for "${searchText}".`;
-```
+After a successful submission, the form is cleared using: 
 
-The updated message now clearly confirms the number of matching resource sections and the search term entered by the user.
+payrollQuestionForm.reset();
 
-### Testing
+The form is only reset afteer a successful submission.  If the submission is incomplete, information the user already entered remains in the form. 
 
-#### Responsive Navigation Testing
+## Testing
 
-I tested the responsive navigaton at several screen widths to make sure the change worked correctly.
+# Empty-Form Testing
+I submitted the form without entered any information.  The form displayed: 
+- Please complete all fields before submitting your question.
+The page did not refresh and the form was not reset.
 
-- At 375 pixels, the navaigation links stacked vertically and remained readable.
-- At 700 pixels, the responsive navigation rules were still applied.
-- At 701 pixels, the navigation returned to its horizontal desktop layout.
-- All four navigation links continued to open the correct pages.
+# Partial-Input Testing
+I entered a name and selected a question type but left the Payroll Question field blank.  The same validation message was displayed, and the information already entered remained in the form.
 
-#### Resource Seach Testing
+# Valid-Input Testing
+I completed all three fields and submitted the form. The form displayed a successful submission message containing the name and question type. 
+For example:
+- Thank you, Sarah. Your Direct Deposit question was submitted successfully.
+After the successful submission, all three form fields were cleared.
 
-I tested the resource search with both matching and nonmatching search terms.
-- Searching for `calculator` displayed `1 resource section(s) found for "calculator"`.
-- Searching for `vacation` displayed the no-result message and asked the user to try another search.
-- The resource filtering continued to work correctly after the change.
-
-#### Keyboard Testing
-
-I also tested keyboard navigation using the Tab key. As I moved through the interactive elements, a visible outline showed which element had focus. Since the existing keyboard focus was already visible and easy to follow, no additional changes were needed.
+# Whitespace Testing
+I also tested text input with extra spaces before and after the entered value. Using .trim() removed the extra spaces before the value was processed.
 
 ### Monday Work Notes
 
-The changes made for the Monday assignment improved the usability of existing features without adding new functionality.  The resposnive navigation is easier to use on narrow screens, and the resource section now gives users clear feedback. 
+This assignment added a complete form submission process to the Payroll Hub. The form collects multiple values, prevents the browser's default submission behavior, reads and cleans the submitted values, validates incomplete input, and updates the page with feedback.
 
-I also tested the changes at different screen widths and verified that the navigation links, resource filtering, and keyboard navigation continued to work correctly.
+I also tested both unsuccessful and successful submissions to make sure incomplete information is preserved while a successfully submitted form is cleared. The new form fits into the existing Payroll Help page because it gives users a way to practice submmitting a payroll-related question without entering confidential or sensitive payroll information. 
 
-## Thursday Assignment
+#### Wednesday Assignment - Form Refinement and User Feedback
 
-For the Thursday Assignment, I continued refining the user experience of my Payroll Hub.  I focused on the Gross Pay Calculator on the Employee Resources page. I reviewed the calculator's default, error, and success states to determine how the feedback could be clearer for the user.
+For the Week 15 Wednesday assignment, I refined the Payroll Question form that i created for the Monday assignment. The goal was to improve validation, feedback, instructions, and the overall user experience without changing the main purpose of the form. 
 
-### Gross Pay Calculator UX Review
+## Error and Success Feedback
 
-Before making changes, I tested the Gross Pay Calculator in three different situations. 
+I improved teh form so unsuccessful and successful submissions have different visual feedback. When a submission has an error, JavaScript assigns an error class to the message:
 
-- In the default state, the calculator had labeled inputs and a Calculate Gross Pay button, but there were no instructions explaining what information to enter.
-- When I entered `-5` horus and an hourly rate of `20`, the calculator accepted the negative value and displayed `Gross Pay: -100.00`.
-- When I entered `40` hours and an hourly rate of `25`, the calculation was correct, but the result displayed asa `Gross Pay: 1000.00 instead of begin formatted as currency.
+questionMessage.className = "form-message error-message";
 
-These tests showed that the calculator worked, but the feedback and error handling could be improved. 
+When the submission is successful, JavaScript assigns a success class:
 
-### Default-State Improvement
+questionMessage.className = "form-message success-message";
 
-I added a short instruction underneath the Gross Pay Calculator heading so the user knows what information is needed before using the calculator.
+I added CSS to display error messages with a light red background and success messages with a light green background. The messages also contain text explaining the result, so the form does not rely only on color to communicate with the user.
 
-```html
-<p class="calculator-instructions">Enter the hours worked and hourly rate to calculate gross pay.</p>
-```
+## More Specific Validation
 
-I also added a default message to the existing result area and used `role-"status"` so the changing feedback is connected to the calculator interaction.
+The Monday version displayed one general message when any field was missing. I improved the validation so the user is told exactly which field needs attention.
 
-```html
-<p id="grossPayResult" role="status">Enter your hours and hourly rate above.</p>
-```
+For example: 
+if (nameValue === "") {
+    quesitonMessage.textContent = "Please enter your name.";
+    questionMessage.className = "form-message error-message";
+    questionName.focus();
+    return;
+}
 
-### Error-State Improvement
+I added separate validation for the Name, Question Type, and Payroll Question fields.
 
-The calculator already checked for missing input values, but it did not prevent negative values from being used in the calculation.
+The possible validation messages are:
+* Please enter your name.
+* Please select a question type.
+* Please enter your payroll question.
 
-I added an additional validation check after retreiving the hours worked and hourly rate.
+## Input Focus
 
-The `return` statement stops the calculation when a negative value is entered. After making this change, entereing `-5` hours and an hourly rate of `20` displays: `Hours worked and hourly rate cannot be negative.` The calculator no longer calculates negative gross pay.
+I also used .focus() when validation fails.
 
-### Success-State Improvement
+For Example:
+questionName.focus();
 
-I also improved how successful calculations are displayed. Previously, a calculation of 40 hours at $25 per hours displayed as `Gross Pay: 1000.00`. I updated the `renderGrossPay()` function to format the result as U.S. currency.
+This automatically moves the cursor or focus to the field that needs to be completed. The user does not have to search for the field that caused the validation message. 
 
-The same calculation now displays: `Gross Pay: $1,000.00`
+## Improved Form Instructions
 
-This makes the result easier to recognize and read as a dollar amount.
+I updated the instructions above the form to explain that all three fields should be completed. I also added helpful placeholder text to the Name and Payroll QUestion fields.
 
-### Visual Feedback Improvement
+The original labels remain in place so the placeholders provide additional instructions instead of replacing the field labels. 
 
-I added styling to the calculator instructions and feedback area so the information is easier to identify. The light-orange feedback area fits with teh existing colors in my Payroll Hub while visually separating calculator feedback from the input fields and Calculate Gross Pay button.
+## Testing
 
-### Testing
+# Missing Name Test
 
-#### Default-State Testing
+I submitted the form with all fields blank.  The form displayed: 
 
-I refreshed the EMployee Resources pages without entering any information. The calculator displayed instructions without explaining what information to enter and showed the default feedback message in the feedback area.
+Please enter your name.
 
-#### Invalid-Input Testing
+Focus moved to the Name field.
 
-I entered: 
-- Hours Worked: -5
-- Hourly Rate: 20
+## Missing Question Type Test
 
-Instead of calculating negative gross pay, teh calculator displayed: Hours worked and hourly rate cannot be negative.
+I entered a name but did not select a Question Type.  The form displayed:
 
-This confirmed that the new validation worked correctly.
+Please select a question type.
 
-#### Valid-Input Testing
+Focus moved to the Question Type field.
 
-I entered:
-- Hours Worked: 40
-- Hourly Rate: 25
+## Missing Payroll Question Test
 
-The calculator correctly displayed: Gross Pay: $1,000.00
+I entered a name and selected a Question Type but left the Payroll Question blank. The form displayed:
 
-This confirmed that hte original calculation still worked and that the result was now formatted correctly as currency.
+Please enter your payroll question
 
-#### Responsive Testing
+Focus moved to the Payroll Question field.
 
-I tested the Emploee Resources page at a screen width of 375 pixels.  The Gross Pay Calculator remained fully usable at the narrow screen width. The instructions, input fields, Calculate Gross Pay button, and feedback area remained visible without overlapping or causing horizontal scrolling.
+## Sucessful Submission Test
 
-#### Keyboard Testing
+I completed all three fields and submitted the form.  The form displayed the green success message containign the user's name and selected question type.  The form reset after the successful submission.
 
-I also tested the calculator using the Tab key.  Keyboard focus moved in a logical order through: 
-1. Hours Worked
-2. Hourly Rate
-3. Calculate Gross Pay
+### Wednesday Work Notes
 
-A visible focus outline remained available on the interactive controls, so no additoinal keyboard focus styling was needed.
+The Wednesday changes improved teh form without changing its original purpose. The form now gives clearer instructions before submission, identifies the specific field that is missing, moves focus to the field that needs attention, and visually distinguishes errors from successful submissions.
 
-### Thursday Work Notes
+I also retested the successful submission process after making the changes to make sure the original Monday functionality still worked correctly. 
 
-The Thursday refinements improved the usability of the existing Gross Pay Calculator without changing its main purpose. Users now receive instructions before using the calculator, clearer feedback when an invalid vlaue is entered, and properly formatted feedback after a successful calculation.
-
-I tested the default, error, and success states and verified that the calculator continued to work at a 375-pixel screen width and with keyboard navigation.  The refinements improved feedback and visual hierarchy while preserving the original calculator functionality. 
 
