@@ -166,3 +166,15 @@ I also learned the difference between improving one specific browser-side behavi
 
 - Correct the successful-search template string so `${searchText}` displays the actual term; the current feedback displays the literal text `"$(searchText)"`. (Note the "typo")
 - For a stronger JSON check, validate that each checklist task has usable `id` and `text` values before creating its checkbox and label.
+
+### Resubmission Updates
+
+After reviewing the feedback, i made the following correctiona and improvements: 
+
+- Corrected the resource search result message so it displays the actual search term instead of the literal $(searchText) text.
+- Strengthened the payroll checklist JSON validation so each task must contain a valid, non-empty id and text before the checklist is rendered.
+- Tested the normal checklist data and verified that all 7 tasks load correctly and the progress updates when a task is completed.
+- Tested an intentionally invalid checklist task with an empty id and verified that the application rejected the invalid data and displayed the existing safe fallback message.
+- Restored the valid checklist data and confirmed that all 7 tasks loaded normally again.
+- Tested the resource search using calculator and verified that the search result message correctly displays the search term.
+- Used Live Server for checklist testing because the JSON file is loaded with fetch() and requires the project to run through a local web server rather than directly through a file://URL.

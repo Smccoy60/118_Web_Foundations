@@ -65,7 +65,7 @@ function filterResources() {
 
     // Safely display the successful search result
     filterStatus.textContent = 
-        `${visibleCount} resource section(s) found for "$(searchText)".`;
+        `${visibleCount} resource section(s) found for "${searchText}".`;
 }
 
 // Remember the current filter timer
@@ -107,6 +107,20 @@ async function loadPayrollChecklist() {
         if (!Array.isArray(data.tasks) || data.tasks.length === 0) {
             throw new Error("No payroll checklist tasks were found.");
         }
+
+        const hasInvalidTasks = data.tasks.some(function(task) {
+            return (
+                typeof task.id !== "string" || 
+                task.id.trim() === "" || 
+                typeof task.text !== "string" ||
+                task.text.trim() === ""
+            );
+        });
+        
+        if (hasInvalidTasks) {
+            throw new Error("The payroll checklist contains invalid tasks.");
+        }
+
         payrollTasks = data.tasks;
         checklistTitle.textContent = data.title;
         displayChecklist();
