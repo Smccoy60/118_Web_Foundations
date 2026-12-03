@@ -29,3 +29,15 @@ Reflection: JS feels different from CSS/HTML because the functions seem to "live
 
 - The refinement requirements call for one additional function. Add a second focused function, such as a function that calculates overtime hours or formats the pay result, and call it from the main calculation flow.
 - Use formatting consistently inside the function, including indentation and spaces around operators, to make the step-by-step logic easier to scan.
+
+
+### Resubmision Updates
+
+After reviewing the feedback, I made the following corrections:
+
+- Added a second function, `calculateOvertimeHours()`, to calculate overtime hours separately from the gross pay calculation.
+- Updated `calculateGrossPay()` to call the new `calculateOvertimeHours()` function as part of the main calculation flow.
+- Cleaned up the JavaScript formatting by using consistent indentation and spacing around operators.
+- Retested the overtime calculation using 45 hours at $25 per hour and verified a gross pay of $1,187.50 with 5 overtime hours.
+- Retested the regular-pay calculation using 35 hours at $25 per hour and verified a gross pay of $875.00 with no overtime.
+- Verified that both test cases run without JavaScript errors.
