@@ -48,3 +48,14 @@ Also, my next question after doing this assignment is what happens if someone en
 - Apply the existing responsive-layout feedback to the absolutely positioned sidebar so it does not overlap the main content at narrower widths.
 
 As you continue learning JavaScript, date functions will give you a useful way to expand this countdown so it can automatically calculate from the next payroll date.
+
+### Resubmission Updates
+
+After reviewing the feedback, I made the following corrections and improvements:
+
+- Updated the Gross Pay Calculator validation so that zero and negative values are treated as invalid inputs instead of calculating a gross pay result
+- Kept the existing blank-field validation so that the calculator displays a separate message when an input is missing.
+- Tested the calculator with zero, negative, blank, and valid values to verify that the validation works correctly.
+- Updated the Quick Payroll Facts sidebar so that it no longer uses absolute positioning, which was causing it to overlap other page content when the screen was resized.
+- Moved the Quick Payroll Facts section below the header so that it remains in the normal page flow.
+- Retested the responsive layout at 1400px, 800px, and 600px and verified that the sidebar, calculators, and main page conent remain readable without overlapping or running off the screen.
